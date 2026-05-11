@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Terrace Garden</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --green-dark: #1a5c1a;
+  --green-main: #228B22;
+  --green-mid: #27ae60;
+  --green-light: #eaffef;
+  --green-pale: #f5fff7;
+  --gold: #f5c518;
+  --text-dark: #1a1a1a;
+  --text-mid: #444;
+  --text-light: #777;
+  --white: #ffffff;
+  --shadow-sm: 0 4px 16px rgba(34,139,34,0.10);
+  --shadow-md: 0 8px 30px rgba(34,139,34,0.15);
+  --shadow-lg: 0 20px 60px rgba(34,139,34,0.18);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', Arial, sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: var(--font-body);
+  scroll-behavior:smooth;
+}
+
+body{
+  background: linear-gradient(135deg, #f5fff7 0%, #e8f5e9 100%);
+  overflow-x:hidden;
+  color: var(--text-dark);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(34,139,34,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: float 12s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-60px, 60px) scale(1.1); }
+}
+
+/* ====== SCROLLBAR ====== */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--green-main); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green-dark); }
+
+/* ====== HEADER ====== */
+header{
+  background: linear-gradient(90deg, #1a5c1a 0%, #228B22 60%, #27ae60 100%);
+  color: white;
+  display:flex;
+  justify-content:space-between;
+  align-items: center;
+  padding: 0 40px;
+  height: 72px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow: 0 4px 24px rgba(34,139,34,0.25);
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-area h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: white;
+  margin: 0;
+}
+
+.logo-rating {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.3px;
+  font-weight: 500;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: rgba(255,255,255,0.92);
+  margin: 0 2px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  position: relative;
+  transition: background 0.25s, color 0.25s;
+  letter-spacing: 0.3px;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+nav a:hover::after {
+  width: 60%;
+}
+
+.cart {
+  background: rgba(255,255,255,0.18);
+  color: white;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  letter-spacing: 0.3px;
+  margin-left: 6px;
+}
+
+/* Buy Now button in header — override global button */
+header button {
+  margin-left: 8px;
+  padding: 8px 20px !important;
+  background: var(--gold) !important;
+  color: #1a1a1a !important;
+  border: none;
+  border-radius: 20px !important;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(245,197,24,0.35);
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+header button:hover {
+  background: #ffd700 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(245,197,24,0.45);
+}
+
+/* ====== HOME ====== */
+#home{
+  min-height: 620px;
+  background-image: url(terrace-garden.jpg);
+  background-size:cover;
+  background-position: center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position: relative;
+}
+
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(30,80,30,0.55) 100%);
+}
+
+#home > div {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+#home h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+#home p {
+  font-size: 18px;
+  opacity: 0.92;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ====== SECTIONS ====== */
+section{
+  padding: 80px 8%;
+  text-align:center;
+}
+
+section h2 {
+  font-family: var(--font-display);
+  color: var(--green-dark);
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+
+/* ====== STATS ====== */
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: linear-gradient(100deg, #1a5c1a 0%, #228B22 50%, #27ae60 100%);
+  color: white;
+  padding: 50px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-container::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.stat-box {
+  text-align: center;
+  min-width: 120px;
+  padding: 10px 20px;
+}
+
+.stat-box h3 {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+
+.stat-box p {
+  font-size: 1rem;
+  opacity: 0.88;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ====== PLANTS ====== */
+#plants {
+  padding: 80px 0;
+}
+
+#plants h2 {
+  padding: 0 8%;
+  font-size: 2.4rem;
+  margin-bottom: 36px;
+}
+
+.plants-wrapper{
+  overflow: hidden;
+  width: 100%;
+  padding: 20px 0 30px;
+  position: relative;
+  background: transparent;
+}
+
+.products-scroll {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: continuousScroll 40s linear infinite;
+  padding: 10px 20px;
+}
+
+.plants-wrapper:hover .products-scroll {
+  animation-play-state: paused;
+}
+
+@keyframes continuousScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ====== CARDS ====== */
+.card {
+  min-width: 230px;
+  background: rgba(255,255,255,0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(34,139,34,0.12) !important;
+  padding: 16px;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s cubic-bezier(0.165,0.84,0.44,1), box-shadow 0.4s;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-main), var(--green-mid));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  background: rgba(255,255,255,1) !important;
+  border-color: rgba(34,139,34,0.25) !important;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+  text-transform: capitalize;
+  letter-spacing: 0.2px;
+}
+
+.price {
+  color: var(--green-mid);
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.rating {
+  color: var(--gold);
+  font-size: 14px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.card button {
+  width: 100%;
+  padding: 9px 0 !important;
+  font-size: 13px;
+  border-radius: 10px !important;
+  margin-top: 4px;
+  background: linear-gradient(135deg, var(--green-main), var(--green-mid)) !important;
+  box-shadow: 0 3px 10px rgba(34,139,34,0.2);
+}
+
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(34,139,34,0.3);
+}
+
+/* ====== CATEGORY TAG ====== */
+.category-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  background: var(--green-light);
+  color: var(--green-dark);
+  padding: 3px 9px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ====== FILTER BUTTONS ====== */
+.filter-container {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 9px 24px;
+  border: 2px solid var(--green-main);
+  background: transparent;
+  color: var(--green-main);
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.3s;
+  letter-spacing: 0.4px;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--green-main);
+  color: white;
+  box-shadow: 0 4px 12px rgba(34,139,34,0.25);
+}
+
+/* ====== SERVICES ====== */
+#services {
+  background: linear-gradient(135deg, #f5fff7 0%, #e0f2f1 100%);
+}
+
+#services > p {
+  color: var(--text-light);
+  margin-bottom: 44px;
+  font-size: 16px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  text-align: left;
+}
+
+.service {
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255,255,255,0.45) !important;
+  padding: 36px 28px 28px;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.45s cubic-bezier(0.175,0.885,0.32,1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.service::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 110px; height: 110px;
+  background: rgba(34,139,34,0.07);
+  border-radius: 50%;
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+
+.service:hover {
+  transform: translateY(-14px) scale(1.02);
+  background: rgba(255,255,255,1) !important;
+  box-shadow: 0 24px 48px rgba(34,139,34,0.18);
+  border: 1px solid var(--green-main) !important;
+}
+
+.service:hover::before {
+  width: 320px; height: 320px;
+  top: -110px; right: -110px;
+}
+
+.service-icon {
+  font-size: 46px;
+  margin-bottom: 18px;
+  display: inline-block;
+  transition: transform 0.35s ease;
+}
+
+.service:hover .service-icon {
+  transform: rotate(12deg) scale(1.18);
+}
+
+.service h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.service p {
+  color: var(--text-mid);
+  line-height: 1.65;
+  font-size: 14.5px;
+  margin-bottom: 14px;
+}
+
+.service-features {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.service-features li {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  padding: 5px 0;
+  padding-left: 18px;
+  position: relative;
+  font-weight: 500;
+}
+
+.service-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green-mid);
+  font-weight: 800;
+}
+
+.service-btn {
+  padding: 10px 22px !important;
+  font-size: 13px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, var(--green-main), var(--green-mid)) !important;
+  box-shadow: 0 4px 14px rgba(34,139,34,0.22);
+}
+
+/* ====== FORMS ====== */
+#login, #register, #feedback {
+  background: white;
+}
+
+#login h2, #register h2, #feedback h2 {
+  margin-bottom: 28px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(34,139,34,0.1) !important;
+  padding: 40px 32px;
+  border-radius: var(--radius-lg) !important;
+  max-width: 420px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-md);
+}
+
+input, textarea {
+  width: 100%;
+  max-width: 340px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  border: 2px solid #e2ede2;
+  border-radius: var(--radius-sm);
+  background: #fafffe;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 4px rgba(34,139,34,0.10);
+  background: white;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #aac4aa;
+  font-size: 14px;
+}
+
+/* ====== GLOBAL BUTTON ====== */
+button {
+  background: linear-gradient(135deg, var(--green-main) 0%, var(--green-mid) 100%);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 16px rgba(34,139,34,0.22);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(34,139,34,0.38);
+}
+
+/* ====== MODAL ====== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0);
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.4s ease;
+}
+
+.modal.active {
+  background-color: rgba(0,0,0,0.82);
+}
+
+.modal-content {
+  background-color: white;
+  width: 92%;
+  max-width: 860px;
+  height: 520px;
+  display: flex;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+  transform: scale(0.7) translateY(50px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal.active .modal-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.modal-left {
+  flex: 1;
+  height: 100%;
+  background: #e8f5e9;
+}
+
+.modal-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-right {
+  flex: 1.2;
+  padding: 34px;
+  text-align: left;
+  color: var(--text-dark) !important;
+  background: white;
+  overflow-y: auto;
+}
+
+.modal-right h2 {
+  font-family: var(--font-display);
+  animation: slideDown 0.6s ease forwards;
+  opacity: 0;
+  color: var(--green-dark) !important;
+  font-size: 1.9rem;
+}
+
+.modal-right p {
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+  margin: 9px 0;
+  color: var(--text-mid);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.modal-right hr {
+  border: none;
+  border-top: 1.5px solid #f0f0f0;
+  margin: 14px 0;
+}
+
+.modal-right button {
+  width: 100%;
+  padding: 13px !important;
+  font-size: 15px !important;
+  border-radius: 12px !important;
+  margin-top: 6px;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px; right: 18px;
+  font-size: 34px;
+  color: #444 !important;
+  z-index: 100;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s, transform 0.2s;
+  text-shadow: 0 0 6px rgba(255,255,255,0.7);
+}
+
+.close-btn:hover {
+  color: var(--green-main) !important;
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* ====== HANGING PLANTS ====== */
+.hanging {
+  position: fixed;
+  top: -20px;
+  width: 90px;
+  z-index: 999;
+  animation: swing 4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+}
+
+.leftPlant {
+  left: -120px;
+  animation: slideLeft 2s forwards, swing 4s ease-in-out infinite 2s;
+}
+
+.rightPlant {
+  right: -120px;
+  animation: slideRight 2s forwards, swing 4s ease-in-out infinite 2s;
+}
+
+@keyframes slideLeft {
+  from { left: -120px; }
+  to   { left: 10px;   }
+}
+
+@keyframes slideRight {
+  from { right: -120px; }
+  to   { right: 10px;   }
+}
+
+@keyframes swing {
+  0%   { transform: rotate(-6deg); }
+  50%  { transform: rotate(6deg);  }
+  100% { transform: rotate(-6deg); }
+}
+
+/* ====== FALLING LEAVES ====== */
+.leaf {
+  position: fixed;
+  top: -50px;
+  width: 30px;
+  animation: fall 8s linear infinite;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.leaf:nth-child(1){left:10%; animation-delay:0s;}
+.leaf:nth-child(2){left:30%; animation-delay:2s;}
+.leaf:nth-child(3){left:50%; animation-delay:4s;}
+.leaf:nth-child(4){left:70%; animation-delay:1s;}
+.leaf:nth-child(5){left:90%; animation-delay:3s;}
+
+@keyframes fall {
+  0%   { transform: translateY(0)    rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* ====== FLOWER RAIN ====== */
+.flower {
+  position: fixed;
+  top: -50px;
+  width: 35px;
+  animation: flowerFall 10s linear infinite;
+  pointer-events: none;
+}
+
+.flower:nth-child(1){left:5%;  animation-delay:0s;}
+.flower:nth-child(2){left:15%; animation-delay:2s;}
+.flower:nth-child(3){left:30%; animation-delay:4s;}
+.flower:nth-child(4){left:50%; animation-delay:1s;}
+.flower:nth-child(5){left:70%; animation-delay:3s;}
+.flower:nth-child(6){left:85%; animation-delay:5s;}
+
+@keyframes flowerFall {
+  0%   { transform: translateY(0)    rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0.65; }
+}
+
+/* ====== FLOATING LEAF ====== */
+.floatingLeaf {
+  position: fixed;
+  bottom: -50px;
+  width: 30px;
+  animation: leafUp 12s linear infinite;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@keyframes leafUp {
+  0%   { transform: translateY(0)     rotate(0deg); }
+  100% { transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* ====== DETAILS (hidden by default) ====== */
+.details {
+  display: none;
+  text-align: left;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ====== TOOL CARD ====== */
+.tool-card {
+  border-top: 5px solid #8B4513;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background: linear-gradient(90deg, #111 60%, #1a3a1a 100%);
+  color: rgba(255,255,255,0.82);
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+footer p {
+  opacity: 0.75;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 700px) {
+  header { padding: 0 14px; height: auto; flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
+  nav { gap: 2px; }
+  nav a { font-size: 12px; padding: 5px 8px; }
+  section { padding: 50px 5%; }
+  .stats-container { padding: 32px 5%; }
+  .modal-content { flex-direction: column; height: auto; max-height: 90vh; overflow-y: auto; }
+  .modal-left { height: 200px; flex: none; }
+  form { padding: 24px 16px; }
+}
+/* Section Modal Overlay */
+.section-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.section-overlay.active {
+  display: flex;
+}
+
+.section-box {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 32px;
+  width: 90%;
+  max-width: 440px;
+  position: relative;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+  animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.section-box h2 {
+  color: var(--green-dark);
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+}
+
+.section-close {
+  position: absolute;
+  top: 12px; right: 18px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #666;
+  transition: 0.2s;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.section-close:hover {
+  color: var(--green-main);
+  transform: rotate(90deg);
+  box-shadow: none;
+}
+
+#login, #register, #feedback {
+  display: none;
+}
+
+</style>
+
+<script>
+
+let plants=[
+["rose",120,4,"Red","Medium","80%","Full Sun","Loamy","Winter","rose.jpeg"],
+["sunflower",150,5,"Yellow","High","70%","Full Sun","Well drained","Summer","sunflower.jpeg"],
+["tulip",180,4,"Pink","Low","95%","Partial Sun","Sandy","Spring","tulip.jpeg"],
+["lotus",200,5,"Pink","High","67%","Full Sun","Water soil","Summer","lotus.jpeg"],
+["lily",160,4,"White","Medium","76%","Partial Sun","Loamy","Spring","lily.jpeg"],
+["orchid",220,5,"Purple","Low","84%","Indirect Sun","Bark soil","All season","orchid.jpeg"],
+["marigold",100,4,"Orange","Medium","45%","Full Sun","Well drained","Winter","marigold.jpeg"],
+["jasmine",130,4,"White","Medium","86%","Full Sun","Loamy","Summer","jasmine.jpeg"],
+["lavender",190,5,"Purple","Low","62%","Full Sun","Dry soil","Summer","lavender.jpeg"],
+["daisy",140,3,"White","Medium","80%","Full Sun","Loamy","Spring","daisy.jpeg"],
+["hibiscus",170,4,"Red","High","60%","Full Sun","Loamy","Summer","hibiscus.jpeg"],
+["peony",210,4,"Pink","Medium","72%","Full Sun","Rich soil","Spring","peony.jpeg"],
+["daffodil",150,4,"Yellow","Medium","86%","Full Sun","Sandy","Spring","daffodil.jpeg"],
+["geranium",160,4,"Pink","Medium","53%","Full Sun","Well drained","Summer","geranium.jpeg"],
+["petunia",140,4,"Purple","Medium","45%","Full Sun","Loamy","Spring","petunia.jpeg"],
+["begonia",180,4,"Red","Low","50%","Shade","Moist soil","Summer","begonia.jpeg"],
+["camellia",220,5,"Pink","Medium","40%","Partial Sun","Acidic soil","Winter","camellia.jpeg"],
+["chrysanthemum",200,4,"Yellow","Medium","59%","Full Sun","Loamy","Autumn","chrysanthemum.jpeg"],
+["gardenia",210,5,"White","Medium","69%","Partial Sun","Acidic soil","Summer","gardenia.jpeg"],
+["magnolia",250,5,"White","Medium","55%","Full Sun","Rich soil","Spring","magnolia.jpeg"]
+];
+
+let cart=0;
+let total = 0;
+
+function displayPlants(list){
+    let container = document.getElementById("plantContainer");
+    container.innerHTML = "";
+    if(list.length === 0) return;
+    let doubleList = [...list, ...list];
+    for(let i = 0; i < doubleList.length; i++){
+        let p = doubleList[i];
+        let stars = "⭐".repeat(p[2]);
+        container.innerHTML += `
+            <div class="card" onclick="showDetails(${i % list.length})">
+                <img src="${p[9]}">
+                <h3>${p[0]}</h3>
+                <p class="price">₹${p[1]}</p>
+                <div class="rating">${stars}</div>
+                <button onclick="addCart(${p[1]}); event.stopPropagation();">Add to Cart</button>
+            </div>`;
+    }
+}
+
+function searchPlant(){
+    let text = document.getElementById("search").value.toLowerCase().trim();
+
+    if(text == ""){
+        displayPlants(plants);
+        return;
+    }
+
+    let filtered = plants.filter(function(p){
+        return p[0].toLowerCase().includes(text);
+    });
+
+    if(filtered.length == 0){
+        document.getElementById("plantContainer").innerHTML = 
+        "<p style='text-align:center; color:#888; font-size:16px; padding:40px;'>❌ No plants found for '<b>" + text + "</b>'</p>";
+        return;
+    }
+
+    displayPlants(filtered);
+}
+
+
+function showDetails(index) {
+    let p = plants[index];
+    let modal = document.getElementById("plantModal");
+    document.getElementById("modalImg").innerHTML = `<img src="${p[9]}" alt="${p[0]}">`;
+    document.getElementById("modalText").innerHTML = `
+        <h2 style="color:#1a5c1a; font-size:28px;">${p[0]}</h2>
+        <hr style="border:1px solid #eee; margin:10px 0;">
+        <p><b>💰 Price:</b> ₹${p[1]}</p>
+        <p><b>⭐ Rating:</b> ${"⭐".repeat(p[2])}</p>
+        <p><b>🎨 Color:</b> ${p[3]}</p>
+        <p><b>💧 Watering:</b> ${p[4]}</p>
+        <p><b>🌱 Soil Type:</b> ${p[7]}</p>
+        <p><b>☀️ Sunlight:</b> ${p[6]}</p>
+        <br>
+        <button onclick="addCart(${p[1]})" style="width:100%; padding:12px; font-size:16px; font-weight:bold; background:linear-gradient(135deg,#228B22,#27ae60); color:white; border:none; border-radius:30px; cursor:pointer;">
+           🛒 Add to Cart
+        </button>
+    `;
+    modal.style.display = "flex";
+    setTimeout(() => { modal.classList.add("active"); }, 10);
+}
+
+function closeModal() {
+    let modal = document.getElementById("plantModal");
+    modal.classList.remove("active");
+    setTimeout(() => { modal.style.display = "none"; }, 400);
+}
+
+function addCart(price){
+    cart++;
+    total += price;
+    document.getElementById("cartCount").innerText=cart;
+    alert("Item added to cart!");
+}
+
+function buyNow(){
+    if(cart == 0){
+        alert("🛒 Your cart is empty!\nPlease add some plants first.");
+        return;
+    }
+
+    // Pehla popup - confirmation
+    let confirm = window.confirm("🛒 Your Cart\n\n" +
+          "✅ Total Items: " + cart + "\n" +
+          "💰 Total Price: ₹" + total + "\n\n" +
+          "Do you want to place this order?");
+
+    // OK dabane ke baad hi order place hoga
+    if(confirm){
+        alert("🌿 Your Order Has Been Placed! 🌿\n\n" +
+              "Thank you for shopping with Green Terrace Garden! 🪴\n" +
+              "We will deliver your plants soon. 🚚");
+
+        // Cart reset
+        cart = 0;
+        total = 0;
+        document.getElementById("cartCount").innerText = 0;
+    }
+}
+
+function validateLogin() {
+    var email = document.getElementById("loginEmail").value.trim();
+    var pass  = document.getElementById("loginPass").value.trim();
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "" && pass === "") {
+        alert("Please fill all fields.");
+        return false;
+    }
+
+    if (email === "") {
+        alert("Please enter your Email.");
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid Email ID.\nExample: name@gmail.com");
+        return false;
+    }
+
+    if (pass === "") {
+        alert("Please enter your Password.");
+        return false;
+    }
+
+    alert("✅ Login Successful! Welcome.");
+    closeSection('loginOverlay');
+    return true;
+}
+
+function validateRegister() {
+    var name    = document.getElementById("regName").value.trim();
+    var email   = document.getElementById("regEmail").value.trim();
+    var pass    = document.getElementById("regPassword").value.trim();
+    var confirm = document.getElementById("regConfirm").value.trim();
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name === "" && email === "" && pass === "" && confirm === "") {
+        alert("Please fill all fields.");
+        return false;
+    }
+
+    if (name === "") {
+        alert("Please enter your Name.");
+        return false;
+    }
+
+    if (email === "") {
+        alert("Please enter your Email.");
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid Email ID.\nExample: name@gmail.com");
+        return false;
+    }
+
+    if (pass === "") {
+        alert("Please enter a Password.");
+        return false;
+    }
+
+    if (confirm === "") {
+        alert("Please enter Confirm Password.");
+        return false;
+    }
+
+    if (pass !== confirm) {
+        alert("Passwords do not match.");
+        return false;
+    }
+
+    alert("✅ Registration Successful! Welcome.");
+    closeSection('registerOverlay');
+    return true;
+}
+function validateFeedback() {
+    var name    = document.getElementById("fbName").value.trim();
+    var email   = document.getElementById("fbEmail").value.trim();
+    var message = document.getElementById("fbMessage").value.trim();
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name === "" && email === "" && message === "") {
+        alert("Please fill all fields.");
+        return false;
+    }
+
+    if (name === "") {
+        alert("Please enter your Name.");
+        return false;
+    }
+
+    if (email === "") {
+        alert("Please enter your Email.");
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid Email ID.\nExample: name@gmail.com");
+        return false;
+    }
+
+    if (message === "") {
+        alert("Please enter your Message.");
+        return false;
+    }
+
+    alert("✅ Thank you for your Feedback! 🌿");
+    closeSection('feedbackOverlay');
+    return true;
+}
+
+
+function showSection(id) {
+  // Pehle teeno hide karo
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('register').style.display = 'none';
+  document.getElementById('feedback').style.display = 'none';
+
+  // Sirf clicked wala dikhao
+  let section = document.getElementById(id);
+  section.style.display = 'block';
+
+  // Smoothly scroll karo us section par
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+window.onload=function(){
+    displayPlants(plants);
+}
+
+function showSection(id) {
+  document.getElementById(id).classList.add('active');
+}
+
+function closeSection(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+document.querySelectorAll('.section-overlay').forEach(function(overlay) {
+  overlay.addEventListener('click', function(e) {
+    if(e.target === overlay) closeSection(overlay.id);
+  });
+});
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo-area">
+        <h2>🌿 Green Terrace Garden</h2>
+        <div class="logo-rating">
+            ⭐ 4.9/5 (2,500+ Happy Customers)
+        </div>
+    </div>
+
+    <div id="plantModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-left" id="modalImg"></div>
+            <div class="modal-right" id="modalText"></div>
+        </div>
+    </div>
+
+   
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#plants">Plants</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#" onclick="showSection('loginOverlay')">Login</a>
+        <a href="#" onclick="showSection('registerOverlay')">Register</a>
+        <a href="#" onclick="showSection('feedbackOverlay')">Feedback</a>
+        <span class="cart">Cart: <span id="cartCount">0</span></span>
+        <button onclick="buyNow()" style="margin:10px;padding:10px 20px;background:green;color:white;border:none;border-radius:5px;">
+            Buy Now
+        </button>
+    </nav>
+
+</header>
+
+<section id="home">
+    <div>
+        <h1>Start Your Terrace Garden Today</h1>
+        <p>Grow organic plants and create a green environment.</p>
+    </div>
+</section>
+
+<section class="stats-container">
+    <div class="stat-box">
+        <h3>10+</h3>
+        <p>Years of Experience</p>
+    </div>
+    <div class="stat-box">
+        <h3>500+</h3>
+        <p>Plant Varieties</p>
+    </div>
+    <div class="stat-box">
+        <h3>15k+</h3>
+        <p>Plants Sold</p>
+    </div>
+    <div class="stat-box">
+        <h3>4.8⭐</h3>
+        <p>Average Rating</p>
+    </div>
+</section>
+
+<section id="plants">
+    <h2 style="text-align:center; font-size: 40px; margin-bottom: 30px;">🌿 Our Premium Collection</h2>
+    <div class="plants-wrapper">
+        <div class="products-scroll" id="plantContainer"></div>
+    </div>
+</section>
+
+<div style="text-align:center; margin-bottom:30px;">
+    <input type="text" id="search" placeholder="🔍 Search plants..." 
+    oninput="searchPlant()"
+    style="width:320px; padding:12px 20px; border:2px solid #228B22; border-radius:30px; font-size:15px; outline:none;">
+</div>
+
+<section id="about" style="padding:80px 8%; background: linear-gradient(135deg, #f5fff7 0%, #e8f5e9 100%);">
+
+  <h2 style="font-family:var(--font-display); color:var(--green-dark); font-size:2.2rem; text-align:center; margin-bottom:10px;">🌿 About Us</h2>
+  <p style="text-align:center; color:#777; margin-bottom:50px; font-size:15px;">Hamare baare mein jaaniye</p>
+
+  <!-- Owner Card -->
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:50px; background:white; border-radius:28px; padding:44px; box-shadow:0 8px 30px rgba(34,139,34,0.12); max-width:900px; margin:0 auto 60px;">
+
+<!-- Logo (Photo ki jagah) -->
+<div style="flex-shrink:0; text-align:center;">
+  
+  <!-- Logo Circle -->
+  <div style="width:180px; height:180px; border-radius:50%; background:linear-gradient(135deg, #1a5c1a 0%, #27ae60 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; border:5px solid var(--green-main); box-shadow:0 8px 24px rgba(34,139,34,0.35); margin:0 auto; position:relative; overflow:hidden;">
+    
+    <!-- Background decoration -->
+    <div style="position:absolute; top:-20px; right:-20px; width:80px; height:80px; background:rgba(255,255,255,0.08); border-radius:50%;"></div>
+    <div style="position:absolute; bottom:-15px; left:-15px; width:60px; height:60px; background:rgba(255,255,255,0.06); border-radius:50%;"></div>
+    
+    <!-- Leaf Icon -->
+    <div style="font-size:52px; line-height:1; margin-bottom:4px;">🌿</div>
+    
+    <!-- Initials -->
+    <div style="color:white; font-family:var(--font-display); font-size:18px; font-weight:900; letter-spacing:1px;">GTG</div>
+    
+  </div>
+
+  <!-- Badge -->
+  <div style="margin-top:14px; background:linear-gradient(135deg, #1a5c1a, #27ae60); color:white; padding:5px 16px; border-radius:20px; display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.5px; box-shadow:0 4px 12px rgba(34,139,34,0.3);">
+    ⭐ Since 2015
+  </div>
+
+  <p style="margin-top:10px; font-weight:700; font-size:16px; color:var(--green-dark);">BHAVSAR VEDANT</p>
+  <p style="color:#888; font-size:13px;">Founder & Owner</p>
+
+</div>
+    <!-- Details -->
+    <div style="flex:1; min-width:260px;">
+      <h3 style="font-family:var(--font-display); color:var(--green-dark); font-size:1.5rem; margin-bottom:16px;">
+        Namaste! Main hoon Green Terrace Garden ka Owner 👋
+      </h3>
+    <p style="color:#555; line-height:1.8; font-size:15px; margin-bottom:14px;">
+      My name is <b>BHAVSAR VEDANT</b> and I am from <b>BAYAD, Gujarat</b>. 
+      I have had a deep love for plants since childhood. In 2015, I started 
+      a small garden on my terrace — and today it has grown into a full website! 🌱
+    </p>
+    <p style="color:#555; line-height:1.8; font-size:15px;">
+      I have <b>10+ years of experience</b> in terrace gardening. 
+      I have helped 500+ families create their own beautiful green spaces. 
+      My dream is to have a lush garden on every rooftop in India! 🏡
+    </p>
+
+      <!-- Info Chips -->
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+        <span style="background:#eaffef; color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;">📍 Mehsana, Gujarat</span>
+        <span style="background:#eaffef; color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;">📅 Since 2015</span>
+        <span style="background:#eaffef; color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;">🌿 10+ Years Experience</span>
+        <span style="background:#eaffef; color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;">⭐ 4.9 Rating</span>
+      </div>
+    </div>
+
+  </div>
+
+ <!-- Website Story Timeline -->
+<div style="max-width:700px; margin:0 auto;">
+  <h3 style="font-family:var(--font-display); color:var(--green-dark); font-size:1.6rem; text-align:center; margin-bottom:36px;">
+    📖 Our Journey
+  </h3>
+
+  <!-- Timeline Items -->
+  <div style="position:relative; padding-left:30px; border-left:3px solid var(--green-main);">
+
+    <div style="margin-bottom:32px; position:relative;">
+      <div style="position:absolute; left:-41px; top:0; width:22px; height:22px; background:var(--green-main); border-radius:50%; border:3px solid white; box-shadow:0 0 0 3px var(--green-main);"></div>
+      <p style="color:var(--green-mid); font-weight:700; font-size:13px; margin-bottom:4px;">2015</p>
+      <h4 style="color:var(--green-dark); font-size:16px; margin-bottom:6px;">🌱 Beginning</h4>
+      <p style="color:#666; font-size:14px; line-height:1.7;">
+        We started our first terrace garden at home with just 5 plants!
+      </p>
+    </div>
+
+    <div style="margin-bottom:32px; position:relative;">
+      <div style="position:absolute; left:-41px; top:0; width:22px; height:22px; background:var(--green-main); border-radius:50%; border:3px solid white; box-shadow:0 0 0 3px var(--green-main);"></div>
+      <p style="color:var(--green-mid); font-weight:700; font-size:13px; margin-bottom:4px;">2018</p>
+      <h4 style="color:var(--green-dark); font-size:16px; margin-bottom:6px;">🏪 First Nursery</h4>
+      <p style="color:#666; font-size:14px; line-height:1.7;">
+        Seeing growing demand, we started a small nursery with 50+ plant varieties.
+      </p>
+    </div>
+
+    <div style="margin-bottom:32px; position:relative;">
+      <div style="position:absolute; left:-41px; top:0; width:22px; height:22px; background:var(--green-main); border-radius:50%; border:3px solid white; box-shadow:0 0 0 3px var(--green-main);"></div>
+      <p style="color:var(--green-mid); font-weight:700; font-size:13px; margin-bottom:4px;">2021</p>
+      <h4 style="color:var(--green-dark); font-size:16px; margin-bottom:6px;">💻 Website Launch</h4>
+      <p style="color:#666; font-size:14px; line-height:1.7;">
+        We launched the Green Terrace Garden website — now you can order plants online!
+      </p>
+    </div>
+
+    <div style="position:relative;">
+      <div style="position:absolute; left:-41px; top:0; width:22px; height:22px; background:var(--gold); border-radius:50%; border:3px solid white; box-shadow:0 0 0 3px var(--gold);"></div>
+      <p style="color:var(--green-mid); font-weight:700; font-size:13px; margin-bottom:4px;">2026 — Today</p>
+      <h4 style="color:var(--green-dark); font-size:16px; margin-bottom:6px;">🏆 15,000+ Plants Sold</h4>
+      <p style="color:#666; font-size:14px; line-height:1.7;">
+        Today, we offer 500+ plant varieties and have delivered to 15,000+ satisfied customers across India!
+      </p>
+    </div>
+
+  </div>
+</div>
+
+</section>
+<!-- ====== CUSTOMER REVIEWS ====== -->
+<section id="reviews" style="padding:80px 8%; background: linear-gradient(135deg, #f5fff7 0%, #e8f5e9 100%); text-align:center;">
+
+  <h2 style="font-family:var(--font-display); color:var(--green-dark); font-size:2rem; margin-bottom:10px;">💬 What Our Customers Say</h2>
+  <p style="color:#777; margin-bottom:44px; font-size:15px;">2,500+ Happy Gardeners Across India 🌱</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px;">
+
+    <!-- Review Card 1 -->
+    <div style="background:white; border-radius:20px; padding:28px 22px; text-align:left; box-shadow:0 8px 28px rgba(34,139,34,0.10); position:relative; overflow:hidden; border:1px solid rgba(34,139,34,0.10);">
+      <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#228B22,#27ae60); border-radius:20px 20px 0 0;"></div>
+      <div style="width:48px; height:48px; border-radius:50%; background:#eaffef; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#1a5c1a; margin-bottom:12px;">PD</div>
+      <p style="font-weight:700; font-size:15px; color:#1a1a1a; margin-bottom:2px;">Priya Desai</p>
+      <p style="font-size:12px; color:#888; margin-bottom:8px;">📍 Ahmedabad, Gujarat</p>
+      <div style="color:#f5c518; font-size:15px; margin-bottom:8px; letter-spacing:2px;">★★★★★</div>
+      <span style="background:#eaffef; color:#1a5c1a; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; display:inline-block; margin-bottom:10px;">🌹 Rose</span>
+      <p style="color:#555; font-size:14px; line-height:1.75;">My terrace was completely empty before — now it looks like a beautiful garden! The Rose and Jasmine plants arrived very healthy. Super fast delivery too! 🌿</p>
+    </div>
+
+    <!-- Review Card 2 -->
+    <div style="background:white; border-radius:20px; padding:28px 22px; text-align:left; box-shadow:0 8px 28px rgba(34,139,34,0.10); position:relative; overflow:hidden; border:1px solid rgba(34,139,34,0.10);">
+      <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#228B22,#27ae60); border-radius:20px 20px 0 0;"></div>
+      <div style="width:48px; height:48px; border-radius:50%; background:#eaffef; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#1a5c1a; margin-bottom:12px;">RJ</div>
+      <p style="font-weight:700; font-size:15px; color:#1a1a1a; margin-bottom:2px;">Rahul Joshi</p>
+      <p style="font-size:12px; color:#888; margin-bottom:8px;">📍 Surat, Gujarat</p>
+      <div style="color:#f5c518; font-size:15px; margin-bottom:8px; letter-spacing:2px;">★★★★★</div>
+      <span style="background:#eaffef; color:#1a5c1a; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; display:inline-block; margin-bottom:10px;">🌸 Orchid</span>
+      <p style="color:#555; font-size:14px; line-height:1.75;">My Orchid plant was delivered within 3 days and the packaging was very safe. The website is so easy to use — just added to cart and placed the order instantly!</p>
+    </div>
+
+    <!-- Review Card 3 -->
+    <div style="background:white; border-radius:20px; padding:28px 22px; text-align:left; box-shadow:0 8px 28px rgba(34,139,34,0.10); position:relative; overflow:hidden; border:1px solid rgba(34,139,34,0.10);">
+      <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#228B22,#27ae60); border-radius:20px 20px 0 0;"></div>
+      <div style="width:48px; height:48px; border-radius:50%; background:#eaffef; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#1a5c1a; margin-bottom:12px;">MA</div>
+      <p style="font-weight:700; font-size:15px; color:#1a1a1a; margin-bottom:2px;">Meena Agarwal</p>
+      <p style="font-size:12px; color:#888; margin-bottom:8px;">📍 Vadodara, Gujarat</p>
+      <div style="color:#f5c518; font-size:15px; margin-bottom:8px; letter-spacing:2px;">★★★★☆</div>
+      <span style="background:#eaffef; color:#1a5c1a; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; display:inline-block; margin-bottom:10px;">🪷 Lotus</span>
+      <p style="color:#555; font-size:14px; line-height:1.75;">I absolutely loved the Lotus plant! They also provided maintenance tips along with the delivery. I will definitely recommend Green Terrace Garden to all my friends! 🌿</p>
+    </div>
+
+    <!-- Review Card 4 -->
+    <div style="background:white; border-radius:20px; padding:28px 22px; text-align:left; box-shadow:0 8px 28px rgba(34,139,34,0.10); position:relative; overflow:hidden; border:1px solid rgba(34,139,34,0.10);">
+      <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#228B22,#27ae60); border-radius:20px 20px 0 0;"></div>
+      <div style="width:48px; height:48px; border-radius:50%; background:#eaffef; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#1a5c1a; margin-bottom:12px;">KP</div>
+      <p style="font-weight:700; font-size:15px; color:#1a1a1a; margin-bottom:2px;">Kavya Patel</p>
+      <p style="font-size:12px; color:#888; margin-bottom:8px;">📍 Mehsana, Gujarat</p>
+      <div style="color:#f5c518; font-size:15px; margin-bottom:8px; letter-spacing:2px;">★★★★★</div>
+      <span style="background:#eaffef; color:#1a5c1a; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; display:inline-block; margin-bottom:10px;">💜 Lavender</span>
+      <p style="color:#555; font-size:14px; line-height:1.75;">The fragrance of the Lavender plant has filled my entire home. I will definitely order again from Green Terrace Garden — the best online plant shop! 🌺</p>
+    </div>
+
+  </div>
+</section>
+<section id="services">
+    <h2 style="font-size: 32px; margin-bottom: 10px;">Our Premium Solutions</h2>
+    <p style="margin-bottom: 40px; color: #666;">Expert care for your green spaces</p>
+
+    <div class="services">
+
+        <div class="service">
+            <div class="service-icon">🏗️</div>
+            <h3>Terrace Garden Design</h3>
+            <p>Hum aapki boring chhat ko ek lush green paradise mein convert karte hain.</p>
+            <ul class="service-features">
+                <li>Custom 3D Layout Design</li>
+                <li>Waterproofing Solutions</li>
+                <li>Lightweight Soil Media</li>
+            </ul>
+            <button class="service-btn">Get a Quote</button>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">🚚</div>
+            <h3>Premium Plant Supply</h3>
+            <p>Nursery se direct healthy aur quality plants aapke darwaje tak.</p>
+            <ul class="service-features">
+                <li>Organic Fertilized Plants</li>
+                <li>Safe & Fast Packaging</li>
+                <li>7-Day Replacement Policy</li>
+            </ul>
+            <button class="service-btn">View Catalog</button>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">👨‍🌾</div>
+            <h3>Maintenance Visit</h3>
+            <p>Hamare experts mahine mein 2 baar aakar aapke garden ki dekh-bhaal karenge.</p>
+            <ul class="service-features">
+                <li>Pruning & Cutting</li>
+                <li>Pest Control (Organic)</li>
+                <li>Soil Testing & Refill</li>
+            </ul>
+            <button class="service-btn">Book Expert</button>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">🚿</div>
+            <h3>Smart Irrigation</h3>
+            <p>Pani ki bachat aur paudhon ki sehat ke liye automatic watering system.</p>
+            <ul class="service-features">
+                <li>Mobile App Control</li>
+                <li>Drip Irrigation Setup</li>
+                <li>Low Maintenance Cost</li>
+            </ul>
+            <button class="service-btn">Learn More</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Login Modal -->
+<div class="section-overlay" id="loginOverlay">
+  <div class="section-box">
+    <span class="section-close" onclick="closeSection('loginOverlay')">&times;</span>
+    <h2>🔐 Login</h2>
+    <form onsubmit="return validateLogin()" style="box-shadow:none; border:none; padding:0; background:transparent;">
+      <input type="text" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="section-overlay" id="registerOverlay">
+  <div class="section-box">
+    <span class="section-close" onclick="closeSection('registerOverlay')">&times;</span>
+    <h2>📝 Register</h2>
+    <form onsubmit="return validateRegister()" style="box-shadow:none; border:none; padding:0; background:transparent;">
+      <input type="text" id="regName" placeholder="Name">
+      <input type="text" id="regEmail" placeholder="Email">
+      <input type="password" id="regPassword" placeholder="Password">
+      <input type="password" id="regConfirm" placeholder="Confirm Password">
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- Feedback Modal -->
+<div class="section-overlay" id="feedbackOverlay">
+  <div class="section-box">
+    <span class="section-close" onclick="closeSection('feedbackOverlay')">&times;</span>
+    <h2>💬 Feedback</h2>
+    <form onsubmit="return validateFeedback()" style="box-shadow:none; border:none; padding:0; background:transparent;">
+      <input type="text" id="fbName" placeholder="Name">
+      <input type="text" id="fbEmail" placeholder="Email">
+      <textarea id="fbMessage" placeholder="Message"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- Login Modal -->
+<div class="section-overlay" id="loginOverlay">
+  <div class="section-box">
+    <span class="section-close" onclick="closeSection('loginOverlay')">&times;</span>
+    <h2>🔐 Login</h2>
+    <form onsubmit="return validateLogin()" style="box-shadow:none; border:none; padding:0; background:transparent;">
+      <input type="text" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="section-overlay" id="registerOverlay">
+  <div class="section-box">
+    <span class="section-close" onclick="closeSection('registerOverlay')">&times;</span>
+    <h2>📝 Register</h2>
+    <form onsubmit="return validateRegister()" style="box-shadow:none; border:none; padding:0; background:transparent;">
+      <input type="text" placeholder="Name">
+      <input type="text" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <input type="password" id="confirm" placeholder="Confirm Password">
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="section-overlay" id="feedbackOverlay">
+  <div class="section-box">
+    <span class="section-close" onclick="closeSection('feedbackOverlay')">&times;</span>
+    <h2>💬 Feedback</h2>
+    <form onsubmit="return validateFeedback()" style="box-shadow:none; border:none; padding:0; background:transparent;">
+      <input type="text" id="fname" placeholder="Name">
+      <input type="text" id="femail" placeholder="Email">
+      <textarea id="message" placeholder="Message"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p style="font-size:18px; font-weight:700; font-family:var(--font-display); color:white; margin-bottom:16px;">
+    🌿 Green Terrace Garden
+  </p>
+
+  <footer style="background: linear-gradient(90deg, #111 60%, #1a3a1a 100%); color: rgba(255,255,255,0.82); padding: 50px 8% 20px; font-size: 14px;">
+
+  <!-- Top 4 Columns -->
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:40px; margin-bottom:40px;">
+
+    <!-- Column 1: Brand Info -->
+    <div>
+      <h3 style="font-family:var(--font-display); color:white; font-size:18px; margin-bottom:12px;">🌿 Green Terrace Garden</h3>
+      <p style="opacity:0.7; line-height:1.7; font-size:13.5px;">Since 2015 and proudly serving India, Gujarat with premium quality plants and terrace garden solutions.</p>
+    </div>
+
+    <!-- Column 2: Navigation -->
+    <div>
+      <h3 style="color:white; font-size:15px; font-weight:700; margin-bottom:14px; text-transform:uppercase; letter-spacing:1px;">Navigation</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a href="#home" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:13.5px; transition:0.3s;"
+          onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">🏠 Home</a>
+        <a href="#plants" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:13.5px;"
+          onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">🌱 Plants</a>
+          <a href="#about" ...>👤 About</a>
+        <a href="#services" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:13.5px;"
+          onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">🛠️ Services</a>
+        <a href="#" onclick="showSection('loginOverlay')" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:13.5px;"
+          onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">🔐 Login</a>
+        <a href="#" onclick="showSection('registerOverlay')" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:13.5px;"
+          onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">📝 Register</a>
+        <a href="#" onclick="showSection('feedbackOverlay')" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:13.5px;"
+          onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">💬 Feedback</a>
+        
+        </div>
+    </div>
+
+    <!-- Column 3: Contact -->
+    <div>
+      <h3 style="color:white; font-size:15px; font-weight:700; margin-bottom:14px; text-transform:uppercase; letter-spacing:1px;">Contact</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <p style="opacity:0.75; font-size:13.5px;">📱 WhatsApp: +91 92742 61812</p>
+        <p style="opacity:0.75; font-size:13.5px;">📧 hello@greenterrace.com</p>
+        <p style="opacity:0.75; font-size:13.5px;">📍 Mehsana, Gujarat, India</p>
+        <p style="opacity:0.75; font-size:13.5px;">🕐 Mon–Sat: 9AM – 7PM</p>
+      </div>
+    </div>
+
+    <!-- Column 4: Follow Us -->
+    <div>
+      <h3 style="color:white; font-size:15px; font-weight:700; margin-bottom:14px; text-transform:uppercase; letter-spacing:1px;">Follow Us</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="#" style="background:rgba(255,255,255,0.12); color:white; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; transition:0.3s;"
+          onmouseover="this.style.background='#1877f2'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">FB</a>
+        <a href="#" style="background:rgba(255,255,255,0.12); color:white; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; transition:0.3s;"
+          onmouseover="this.style.background='#e1306c'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">IG</a>
+        <a href="#" style="background:rgba(255,255,255,0.12); color:white; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; transition:0.3s;"
+          onmouseover="this.style.background='#ff0000'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">YT</a>
+        <a href="#" style="background:rgba(255,255,255,0.12); color:white; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; transition:0.3s;"
+          onmouseover="this.style.background='#25d366'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">WA</a>
+      </div>
+      <p style="opacity:0.6; font-size:12.5px; margin-top:16px; line-height:1.6;">Hamare social media pe follow karo aur daily gardening tips pao! 🌿</p>
+    </div>
+
+  </div>
+
+  <!-- Divider -->
+  <hr style="border:none; border-top:1px solid rgba(255,255,255,0.12); margin-bottom:20px;">
+
+  <!-- Bottom Copyright -->
+  <p style="text-align:center; opacity:0.55; font-size:13px;">
+    © 2015–2026 Green Terrace Garden, Mehsana, Gujarat. All Rights Reserved.
+  </p>
+
+</footer>
+</footer>
+
+</body>
+</html>
